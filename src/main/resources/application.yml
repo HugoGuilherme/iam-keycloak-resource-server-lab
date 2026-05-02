@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: spring-api
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8081/realms/iam-lab}
+
+keycloak:
+  client-id: ${KEYCLOAK_CLIENT_ID:spring-api}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+logging:
+  level:
+    '[org.springframework.security]': INFO
+    '[com.hugo.iamlab]': INFO
